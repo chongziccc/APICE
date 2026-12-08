@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.1",
+  "project": "APICE: Atmospheric Physics-Inspired Cross-modal Enhancement for IR-VIS Image Fusion",
+  "manuscript_id": "ESWA-D-26-38005",
+  "checkpoint_format": "Inference-only weights dictionary ({'net': state_dict}); optimizer, scheduler, and training-config metadata stripped.",
+  "checkpoints": [
+    {
+      "file": "checkpoints/APICE.pth",
+      "role": "Primary Full APICE released checkpoint (default for test.py and Table 1 / Table 2 / Table 3 Full APICE)",
+      "bytes": 13624244,
+      "sha256": "a3ba574f64108fafeceb4547688e9d14dbf9a199930dbf923d3f0f91c7f977d0",
+      "model_args": {},
+      "test_cmd": "python test.py --method APICE --checkpoint checkpoints/APICE.pth --data-root <DATA_ROOT> --dataset <DATASET> --output-dir <OUT_DIR>",
+      "verified_native_matlab_means": {
+        "TNO_42": {"MI": 4.9506, "VIF": 0.9306, "AG": 3.9802, "Qabf": 0.6179, "Nabf": 0.0210, "SSIM": 1.0099},
+        "MSRS_361": {"MI": 5.6130, "VIF": 1.1257, "AG": 3.6429, "Qabf": 0.7280, "Nabf": 0.0079, "SSIM": 1.0035},
+        "M3FD_300": {"MI": 5.5623, "VIF": 0.9442, "AG": 4.5422, "Qabf": 0.6832, "Nabf": 0.0122, "SSIM": 0.9937},
+        "LLVIP_3463": {"MI": 5.1755, "VIF": 1.0732, "AG": 4.5003, "Qabf": 0.7237, "Nabf": 0.0060, "SSIM": 0.9341}
+      }
+    },
+    {
+      "file": "checkpoints/wo_ATM.pth",
+      "role": "Controlled ablation: ATM bypassed (use_ATM=False), inference-only weights",
+      "bytes": 13638269,
+      "sha256": "ed6922aa2412127c2a4d7143dc5b66f2defba141996791efabb2a9f6b5a4e348",
+      "model_args": {"use_ATM": false},
+      "test_cmd": "python test.py --method wo_ATM --checkpoint checkpoints/wo_ATM.pth --data-root <DATA_ROOT> --dataset <DATASET> --output-dir <OUT_DIR>",
+      "verified_native_matlab_means": {
+        "M3FD_300": {"MI": 4.0511, "VIF": 0.7796, "AG": 4.7846, "Qabf": 0.6144, "Nabf": 0.0208, "SSIM": 0.9446},
+        "LLVIP_3463": {"MI": 3.8794, "VIF": 0.9402, "AG": 4.7577, "Qabf": 0.6871, "Nabf": 0.0100, "SSIM": 0.8882}
+      }
+    },
+    {
+      "file": "checkpoints/wo_APCL.pth",
+      "role": "Controlled ablation: APCL directional gradient consistency loss disabled, inference-only weights",
+      "bytes": 13638528,
+      "sha256": "c0775ef72651ccd223545cb20a35130b090b94184bf73332e5e76b28a8eeff90",
+      "model_args": {},
+      "test_cmd": "python test.py --method wo_APCL --checkpoint checkpoints/wo_APCL.pth --data-root <DATA_ROOT> --dataset <DATASET> --output-dir <OUT_DIR>",
+      "verified_native_matlab_means": {
+        "M3FD_300": {"MI": 4.1319, "VIF": 0.7944, "AG": 4.8063, "Qabf": 0.6167, "Nabf": 0.0200, "SSIM": 0.9503},
+        "LLVIP_3463": {"MI": 3.8649, "VIF": 0.9461, "AG": 4.7725, "Qabf": 0.6888, "Nabf": 0.0098, "SSIM": 0.8868}
+      }
+    },
+    {
+      "file": "checkpoints/wo_Lrec.pth",
+      "role": "Controlled ablation: ATM self-reconstruction loss disabled, inference-only weights",
+      "bytes": 13638528,
+      "sha256": "dbce3676a7f85d480014bb5451f94bab5029f32257710775739b0a0deebee919",
+      "model_args": {},
+      "test_cmd": "python test.py --method wo_Lrec --checkpoint checkpoints/wo_Lrec.pth --data-root <DATA_ROOT> --dataset <DATASET> --output-dir <OUT_DIR>",
+      "verified_native_matlab_means": {
+        "M3FD_300": {"MI": 4.1365, "VIF": 0.7942, "AG": 4.7996, "Qabf": 0.6166, "Nabf": 0.0201, "SSIM": 0.9466},
+        "LLVIP_3463": {"MI": 3.8906, "VIF": 0.9459, "AG": 4.7730, "Qabf": 0.6889, "Nabf": 0.0099, "SSIM": 0.8893}
+      }
+    },
+    {
+      "file": "checkpoints/wo_MSGE.pth",
+      "role": "Controlled ablation: MSGE disabled (use_MSGE=False), inference-only weights",
+      "bytes": 8187344,
+      "sha256": "67346d9684e37973917f79c7a1b765b319c9fb398c2d30a0c3e7023d9269f001",
+      "model_args": {"use_MSGE": false},
+      "test_cmd": "python test.py --method wo_MSGE --checkpoint checkpoints/wo_MSGE.pth --data-root <DATA_ROOT> --dataset <DATASET> --output-dir <OUT_DIR>",
+      "verified_native_matlab_means": {
+        "M3FD_300": {"MI": 4.3014, "VIF": 0.8417, "AG": 4.7589, "Qabf": 0.6420, "Nabf": 0.0181, "SSIM": 0.9476},
+        "LLVIP_3463": {"MI": 3.9808, "VIF": 0.9646, "AG": 4.7640, "Qabf": 0.6951, "Nabf": 0.0100, "SSIM": 0.8909}
+      }
+    }
+  ]
+}
