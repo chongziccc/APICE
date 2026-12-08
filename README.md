@@ -1,6 +1,6 @@
 # APICE
 
-Official PyTorch implementation of **APICE: Atmospheric Physics-Inspired Cross-Modal Enhancement for Infrared–Visible Image Fusion** (*Expert Systems with Applications*, under review).
+Official PyTorch implementation of **APICE: Atmospheric Physics-Inspired Cross-Modal Enhancement for Infrared–Visible Image Fusion**.
 
 ---
 
@@ -61,25 +61,10 @@ Omit `--dataset` and `--output-dir` to run all four benchmarks (`TNO_test`, `MSR
 
 Pre-generated fusion results for **TNO (42)**, **MSRS (361)**, **M3FD (300)**, and **LLVIP (3,463)** are available in **[GitHub Releases (v1.0)](https://github.com/chongziccc/APICE/releases/tag/v1.0)**.
 
-All scores below are unweighted full-set means evaluated with the unmodified native MATLAB `analysis_Reference.m` script (using its default `analysis_nabf(IR, VIS, fused)` call and dual-source `SSIM = SSIM(F, IR) + SSIM(F, VIS)`):
-
-| Dataset (Pairs) | MI ↑ | VIF ↑ | AG ↑ | Qabf ↑ | Nabf ↓ | SSIM ↑ |
-|---|---:|---:|---:|---:|---:|---:|
-| **TNO** (`42`) | **4.9506** | **0.9306** | 3.9802 | **0.6179** | 0.0210 | **1.0099** |
-| **MSRS** (`361`) | **5.6130** | **1.1257** | 3.6429 | **0.7280** | 0.0079 | **1.0035** |
-| **M3FD** (`300`) | **5.5623** | 0.9442 | 4.5422 | **0.6832** | 0.0122 | 0.9937 |
-| **LLVIP** (`3,463`) | **5.1755** | 1.0732 | 4.5003 | **0.7237** | 0.0060 | **0.9341** |
+All quantitative metrics are evaluated as unweighted full-set means using the unmodified native MATLAB `analysis_Reference.m` script (`SSIM = SSIM(F, IR) + SSIM(F, VIS)`). Verified per-checkpoint scores and SHA-256 hashes are listed in [`CHECKPOINTS_SHA256.json`](CHECKPOINTS_SHA256.json).
 
 ---
 
-## Citation
+## Contact
 
-```bibtex
-@article{apice2026,
-  title   = {Atmospheric Physics-Inspired Cross-Modal Enhancement for Infrared-Visible Image Fusion},
-  journal = {Expert Systems with Applications (Under Review)},
-  year    = {2026}
-}
-```
-
-If you have any questions, please open an issue on GitHub.
+If you have any questions, please open an issue on GitHub. Citation details will be updated upon publication.
